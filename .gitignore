@@ -5,3 +5,9 @@ __pycache__/
 site/
 docs/notebooks/
 docs/explorer/
+# personal notes for Claude Code, never committed
+CLAUDE.local.md
+HANDOFF.md
+FROM_CHAT.md
+# unpublished paper draft and full theory export, never committed
+paper/

@@ -24,5 +24,6 @@ visualizing it. From there I build the codes, their circuits and my own decoders
 | try it in the browser | [the explorer](explorer/index.html) |
 | install and run it | [Getting started](GETTING_STARTED.md) |
 | follow the story | [the notebooks](notebooks/01_codes_tanner_bp.ipynb) |
+| learn how decoders work, from zero | [Decoders from scratch](theory/index.md) |
 | understand a code family | [Code catalogue](CODE_CATALOGUE.md) |
 | read the source | [Reading the code](CODE_GUIDE.md) |
