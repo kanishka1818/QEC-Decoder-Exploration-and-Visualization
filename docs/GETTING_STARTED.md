@@ -168,7 +168,7 @@ If your default branch is not `main`, change `branches: [main]` at the top of th
 | job | what it does |
 |---|---|
 | `ubuntu-latest` and `windows-latest`, Python 3.10 and 3.13 | the full test suite, with Node.js and Chromium installed |
-| `notebooks` | runs all seven notebooks from start to finish |
+| `notebook 01` to `notebook 07` | runs each notebook from start to finish; a cell that takes over 3 minutes fails the job |
 | `docs` | a strict build of this site, without publishing it |
 
 The test jobs fail if anything is skipped beyond the two expected skips, so a missing Node.js cannot look like a pass.

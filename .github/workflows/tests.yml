@@ -47,8 +47,13 @@ jobs:
           sys.exit(len(skips) != 2)
 
   notebooks:
+    name: notebook ${{ matrix.notebook }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false        # one job per notebook, so a stuck one is named and the rest still finish
+      matrix:
+        notebook: ["01", "02", "03", "04", "05", "06", "07"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -58,7 +63,10 @@ jobs:
         with:
           node-version: 24
       - run: python -m pip install -e ".[test,notebooks]"
-      - run: jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP/notebooks" notebooks/0*.ipynb
+      # a cell that runs longer than 180 s stops the job, and the log shows that cell
+      - run: >
+          jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180
+          --output-dir "$RUNNER_TEMP/notebooks" notebooks/${{ matrix.notebook }}_*.ipynb
 
   docs:
     runs-on: ubuntu-latest

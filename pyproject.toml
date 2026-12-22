@@ -34,7 +34,12 @@ test = [
   "ldpc>=2.3",     # referee only: qdec never imports it
   "playwright",    # clicks through the explorer; also needs: playwright install chromium
 ]
-notebooks = ["jupyterlab", "ipykernel", "ipywidgets", "nbconvert"]
+notebooks = [
+  "jupyterlab",
+  "ipykernel<7",   # with version 7, notebook 03 (widgets) sometimes hangs when run by nbconvert
+  "ipywidgets",
+  "nbconvert",
+]
 
 [project.urls]
 Documentation = "https://kanishka1818.github.io/QEC-Decoder-Exploration-and-Visualization/"
