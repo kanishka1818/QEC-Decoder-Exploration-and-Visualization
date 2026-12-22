@@ -5,6 +5,7 @@ __pycache__/
 site/
 docs/notebooks/
 docs/explorer/
+.cache/
 # personal notes for Claude Code, never committed
 CLAUDE.local.md
 HANDOFF.md

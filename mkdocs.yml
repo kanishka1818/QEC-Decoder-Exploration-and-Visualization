@@ -47,6 +47,21 @@ nav:
       - User guide: USER_GUIDE.md
       - Explorer (opens the live page): explorer/index.html
       - Code catalogue (theory): CODE_CATALOGUE.md
+  - Decoders from scratch:       # theory course, one page per decoder family
+      - theory/index.md
+      - 01 Repetition code: theory/01_repetition_code.md
+      - 02 Classical coding theory: theory/02_classical_codes.md
+      - 03 Quantum errors and stabilizers: theory/03_quantum_errors.md
+      - 04 Lookup: theory/04_lookup.md
+      - 05 Matching: theory/05_matching.md
+      - 06 Union-Find: theory/06_union_find.md
+      - 07 Belief propagation: theory/07_belief_propagation.md
+      - 08 BP post-processing (OSD, LSD): theory/08_bp_post_processing.md
+      - 09 Toward maximum likelihood: theory/09_maximum_likelihood.md
+      - 10 Neural decoders: theory/10_neural.md
+      - 11 Real-time decoding: theory/11_real_time.md
+      - 12 Which decoder for which code: theory/12_which_decoder.md
+      - References: theory/references.md
   - Notebooks:
       - 01 Codes, Tanner graph, BP: notebooks/01_codes_tanner_bp.ipynb
       - 02 Code atlas: notebooks/02_code_atlas.ipynb

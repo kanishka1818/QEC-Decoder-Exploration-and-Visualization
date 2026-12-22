@@ -87,7 +87,20 @@ Matching decodes X and Z separately, so a Y error looks like two unrelated event
 
 ## 5.8 When matching applies
 
-Check the DEM (or H): **every column has weight ≤ 2**, counting the boundary. That holds for repetition, surface, toric and some hypergraph products; it fails for colour codes (each qubit touches three checks), bivariate-bicycle codes (column weight 3) and Steane. Colour codes can still be matched after a projection trick that maps them onto three surface codes ([Delfosse, arXiv:1308.6207](https://arxiv.org/abs/1308.6207)), at some accuracy cost. Y-errors in a joint X/Z DEM also create hyperedges, which is why PyMatching decomposes them before matching.
+Matching needs every fault to raise at most two flags, counting the boundary as the partner of a single flag. Where to check this depends on the noise.
+
+**Errors on data qubits only.** Read it off H: every column must have weight at most 2. That holds for the repetition, Shor, surface and toric codes and for some hypergraph products. It fails for Steane and other colour codes (some qubits touch three checks) and for bivariate-bicycle codes (column weight 3). Colour codes can still be matched after a projection trick that maps them onto three surface codes ([Delfosse, arXiv:1308.6207](https://arxiv.org/abs/1308.6207)), at some accuracy cost.
+
+**Circuit noise.** H is no longer enough, because gates and measurements fail too. Check the DEM instead. These are the most flags one fault raises in qdec's three-round memory circuits for the Shor, surface and toric codes:
+
+| detectors counted | most flags from one fault |
+| --- | --- |
+| X checks alone, or Z checks alone | 2 |
+| X and Z checks together | 4 |
+
+So matching still runs, once each fault is split into pieces of at most two flags. Stim does this with `decompose_errors=True`, and PyMatching matches the pieces. The price is that plain matching treats the pieces as independent and forgets that one fault caused them all. [Section 5.7](#57-correlated-errors-x-and-y-and-belief-matching) describes ways to win some of that back.
+
+In a pilot run (10,000 shots per code, one error rate, one seed), matching on these codes failed 1.15 to 1.9 times as often as the best decoder tried under circuit noise. With data-only errors the ratio was 1.00 to 1.15. The repetition code, which has only one type of check, lost nothing in either case.
 
 ---
 
