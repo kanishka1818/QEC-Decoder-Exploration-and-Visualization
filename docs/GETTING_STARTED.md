@@ -7,7 +7,7 @@ macOS and Linux unless a step says otherwise.
 
 | tool | why | required? |
 |---|---|---|
-| [conda](https://docs.conda.io/) (Anaconda or Miniforge) | builds the Python environment from `environment.yml` in one command | yes |
+| [Python](https://www.python.org/) 3.10 or newer, or [conda](https://docs.conda.io/) | runs the library | yes |
 | a browser | the explorer (`explorer/index.html`) | yes |
 | [Node.js](https://nodejs.org/) | the 19 tests in `test_explorer_decoders.py` run the explorer's JavaScript decoders and compare them with the Python ones | optional (those tests skip without it) |
 | Playwright + Chromium | 1 test clicks through the explorer in a headless browser | optional (skips without it) |
@@ -18,6 +18,28 @@ macOS and Linux unless a step says otherwise.
 ```bash
 git clone https://github.com/kanishka1818/QEC-Decoder-Exploration-and-Visualization.git
 cd QEC-Decoder-Exploration-and-Visualization
+```
+
+**With pip.** Use a virtual environment, so nothing else on your computer changes:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate                    # Windows
+source .venv/bin/activate                 # macOS and Linux
+python -m pip install -e ".[test,notebooks]"
+```
+
+| command | installs |
+|---|---|
+| `python -m pip install -e .` | the library |
+| `python -m pip install -e ".[test]"` | also what the tests need, including PyMatching and `ldpc` as referees |
+| `python -m pip install -e ".[test,notebooks]"` | also Jupyter and the widgets |
+
+`-e` means your edits to `qdec/` take effect without installing again. qdec is not on PyPI yet, so install it from this folder.
+
+**With conda.** This builds the environment from `environment.yml`:
+
+```bash
 conda env create -f environment.yml      # creates the env "qec-decoders" (Python 3.12), takes a few minutes
 conda activate qec-decoders
 python -m ipykernel install --user --name qec-decoders   # so Jupyter lists this env as a kernel
@@ -38,8 +60,8 @@ Expected: **259 passed, 2 skipped** in about a minute. The two skips are by desi
 Optional extras for the full suite:
 
 ```bash
-conda install -c conda-forge nodejs      # JavaScript-vs-Python decoder tests
-pip install playwright
+conda install -c conda-forge nodejs      # JavaScript-vs-Python decoder tests (or install it from nodejs.org)
+pip install playwright                   # already there if you installed [test]
 playwright install chromium              # the headless-browser test of the Decode tab
 ```
 
@@ -138,6 +160,18 @@ The workflow `.github/workflows/docs.yml` builds the site on every push to `main
 3. Push. The **Actions** tab shows the run; the site appears at `https://kanishka1818.github.io/QEC-Decoder-Exploration-and-Visualization/`.
 
 If your default branch is not `main`, change `branches: [main]` at the top of the workflow.
+
+### Automatic tests
+
+`.github/workflows/tests.yml` runs on every push to `main` or `dev` and on every pull request. The **Actions** tab shows three kinds of job:
+
+| job | what it does |
+|---|---|
+| `ubuntu-latest` and `windows-latest`, Python 3.10 and 3.13 | the full test suite, with Node.js and Chromium installed |
+| `notebooks` | runs all seven notebooks from start to finish |
+| `docs` | a strict build of this site, without publishing it |
+
+The test jobs fail if anything is skipped beyond the two expected skips, so a missing Node.js cannot look like a pass.
 
 ## 8. Troubleshooting
 

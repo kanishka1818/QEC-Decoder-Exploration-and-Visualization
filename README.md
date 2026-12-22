@@ -17,19 +17,22 @@ visualizing it. From there I build the codes, their circuits and my own decoders
 - **Decoders written from scratch:** lookup table, matching (MWPM), belief propagation, and BP + OSD.
 - **An explorer in the browser:** click qubits to add errors and watch a decoder correct them step by step.
 - **Seven notebooks** that go from codes to circuits to decoding, with a figure at each step.
+- **A theory course,** [Decoders from scratch](docs/theory/index.md): how each decoder family works, from the repetition code to neural
+  decoders. The pages say which decoders are in the library and which are only explained.
 
-Stim runs the circuits. PyMatching and `ldpc` are used only in the tests, to check my decoders against them.
+Stim runs the circuits. PyMatching and `ldpc` are used only in the tests and notebooks, to check my decoders against them.
 
 ## Run it
 
 ```bash
 git clone https://github.com/kanishka1818/QEC-Decoder-Exploration-and-Visualization.git
 cd QEC-Decoder-Exploration-and-Visualization
-conda env create -f environment.yml
-conda activate qec-decoders
-python -m pytest -q tests/        # about a minute
-jupyter lab notebooks/            # start with 01
+python -m pip install -e ".[test,notebooks]"     # Python 3.10 or newer
+python -m pytest -q                              # about a minute
+jupyter lab notebooks/                           # start with 01
 ```
+
+`python -m pip install -e .` installs the library alone. If you prefer conda, see [Getting started](docs/GETTING_STARTED.md).
 
 The explorer needs no install: open `explorer/index.html` in a browser.
 
@@ -46,6 +49,7 @@ code_card(surface_rotated(5))     # lattice, Tanner graph, check matrix and logi
 |---|---|
 | My MWPM gives the same answers as PyMatching | every shot, rotated surface code, $d = 3, 5, 7$, circuit noise |
 | My BP matches `ldpc`; my BP + OSD is at least as good | gross code, code-capacity noise |
+| The same holds when every fault has its own probability | rotated surface, Steane and toric codes, circuit noise |
 | The Z/N CNOT order avoids hook errors | circuit distance stays $d = 3, 5, 7$; a plain order drops it to 2, 3, 4 |
 | The explorer's decoders match the Python ones | 1050 of 1050 random errors |
 
@@ -57,11 +61,12 @@ code_card(surface_rotated(5))     # lattice, Tanner graph, check matrix and logi
 | [User guide](docs/USER_GUIDE.md) | the explorer and the package |
 | [Reading the code](docs/CODE_GUIDE.md) | what each file is for and the order to read them |
 | [Code catalogue](docs/CODE_CATALOGUE.md) | the theory of each code family |
+| [Decoders from scratch](docs/theory/index.md) | the theory of each decoder family |
 | [Architecture](docs/ARCHITECTURE.md) | design decisions, limits, roadmap |
 
 ## Next
 
-The Stim circuit beside the lattice, Union-Find decoding, and my own blossom algorithm.
+Comparing decoders on the same shots, Union-Find decoding, and a measured table of which decoder suits which code.
 
 ## Licence
 

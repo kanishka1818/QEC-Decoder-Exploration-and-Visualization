@@ -16,6 +16,7 @@ visualizing it. From there I build the codes, their circuits and my own decoders
 - **Decoders written from scratch:** lookup table, matching, belief propagation, BP + OSD.
 - **An explorer:** click qubits to add errors and watch a decoder correct them.
 - **Seven notebooks** from codes to circuits to decoding.
+- **A theory course** on how each decoder family works.
 
 ## Where to go
 

@@ -6,6 +6,10 @@ site/
 docs/notebooks/
 docs/explorer/
 .cache/
+# made by pip install and by building the package
+*.egg-info/
+build/
+dist/
 # personal notes for Claude Code, never committed
 CLAUDE.local.md
 HANDOFF.md

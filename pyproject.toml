@@ -1,0 +1,47 @@
+# How pip installs qdec.   pip install -e .                    the library
+#                          pip install -e ".[test]"            + what the tests need
+#                          pip install -e ".[test,notebooks]"  + Jupyter, for notebooks/
+# Reference: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+[build-system]
+requires = ["setuptools>=77"]          # 77 is the first version that reads license = "MIT"
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qdec"
+version = "0.1.0.dev0"                 # .dev0 = not released yet
+description = "Quantum error-correcting codes built from their check matrices, and decoders written from scratch, with every step drawn."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kanishka" }]
+keywords = ["quantum error correction", "decoder", "stabilizer codes", "surface code", "qLDPC"]
+dependencies = [
+  "numpy",
+  "scipy",         # exact matching above 20 lit detectors; without it MWPM falls back to a greedy guess
+  "stim",          # runs our circuits and gives the detector error model
+  "matplotlib",
+  "networkx",
+  "pillow",        # writes the BP animations (GIF)
+]
+
+[project.optional-dependencies]
+sinter = ["sinter"]                    # run our decoders inside sinter.collect
+test = [
+  "pytest",
+  "sinter",
+  "pymatching",    # referee only: qdec never imports it
+  "ldpc>=2.3",     # referee only: qdec never imports it
+  "playwright",    # clicks through the explorer; also needs: playwright install chromium
+]
+notebooks = ["jupyterlab", "ipykernel", "ipywidgets", "nbconvert"]
+
+[project.urls]
+Documentation = "https://kanishka1818.github.io/QEC-Decoder-Exploration-and-Visualization/"
+Source = "https://github.com/kanishka1818/QEC-Decoder-Exploration-and-Visualization"
+
+[tool.setuptools]
+packages = ["qdec"]                    # only the library; explorer/, notebooks/ and tests/ stay in the repository
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

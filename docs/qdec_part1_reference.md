@@ -2,7 +2,7 @@
 
 **What this package is for:** everything a decoder needs, built by hand in plain numpy so that every step can be drawn and checked:
 codes from polynomials → Tanner graph on the torus → belief propagation with full history. No QEC library is used inside `qdec`.
-`ldpc` appears only in the tests and the notebook, as an independent check.
+`ldpc` appears only in the tests and the notebooks, as an independent check.
 
 Noise model in part 1: **code capacity**. Data qubits get X errors independently with probability p, and checks are read perfectly.
 

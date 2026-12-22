@@ -1,7 +1,8 @@
 # Tests
 
 Run `python -m pytest -q tests/` from the folder root: **259 passed, 2 skipped**, in about a minute. The two skips are the repetition
-code's missing $X$ checks. Without Playwright the browser test is skipped too: 258 passed, 3 skipped. The first three files (`test_codes.py`, `test_tanner.py`, `test_bp.py`) are described in
+code's missing $X$ checks. Without Playwright the browser test is skipped too: 258 passed, 3 skipped.
+GitHub runs the whole suite on Linux and Windows after every push ([how](GETTING_STARTED.md#automatic-tests)). The first three files (`test_codes.py`, `test_tanner.py`, `test_bp.py`) are described in
 [Part 1 tests](qdec_part1_tests.md).
 
 ## `test_families.py` (68): is every code what the papers say?
