@@ -105,7 +105,7 @@ def test_toric_tie_has_two_equal_explanations():
 
 def test_explorer_html_builds(tmp_path):
     out = build_explorer_html("explorer/template.html", str(tmp_path / "x.html"), use_stim=False)
-    html = open(out).read()
+    html = open(out, encoding="utf-8").read()      # Windows would otherwise guess cp1252
     assert "/*__ATLAS_DATA__*/" not in html and "Stabilizer Atlas" in html and html.startswith("<!doctype html>")
 
 

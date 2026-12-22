@@ -1,7 +1,7 @@
 # Tests
 
-Run `python -m pytest -q tests/` from the folder root: **239 passed, 2 skipped**, in about a minute. The two skips are the repetition
-code's missing $X$ checks. The first three files (`test_codes.py`, `test_tanner.py`, `test_bp.py`) are described in
+Run `python -m pytest -q tests/` from the folder root: **259 passed, 2 skipped**, in about a minute. The two skips are the repetition
+code's missing $X$ checks. Without Playwright the browser test is skipped too: 258 passed, 3 skipped. The first three files (`test_codes.py`, `test_tanner.py`, `test_bp.py`) are described in
 [Part 1 tests](qdec_part1_tests.md).
 
 ## `test_families.py` (68): is every code what the papers say?
@@ -20,7 +20,7 @@ code's missing $X$ checks. The first three files (`test_codes.py`, `test_tanner.
 | `test_syndrome_of_single_x_on_surface_lights_two_or_one_z_checks` | every single X lights 1–2 Z checks only |
 | `test_geometry_shapes_match_generators` | geometry arrays have the right sizes |
 
-## `test_circuits_dem.py` (36): are the circuits correct experiments?
+## `test_circuits_dem.py` (49): are the circuits correct experiments?
 | test | proves |
 |---|---|
 | `test_noiseless_circuit_is_silent` ×18 | no detector or observable fires without noise (9 codes × 2 bases) |
@@ -29,10 +29,13 @@ code's missing $X$ checks. The first three files (`test_codes.py`, `test_tanner.
 | `test_gross_layers_are_one_per_polynomial_term` | 6 layers of 72 CNOTs per check type |
 | `test_hook_safe_order_keeps_distance_plain_order_loses_it` ×2 | circuit distance = d with the hook-safe order; less with the plain order |
 | `test_surface_dem_is_graphlike_after_decomposition` | all pieces have ≤ 2 detectors; nothing dropped |
+| `test_matching_codes_flag_two_per_check_type_and_four_together` ×10 | the table in [Part 5.8](theory/05_matching.md#58-when-matching-applies): Shor, surface and toric faults raise at most 2 flags per check type, 4 with both types together |
 | `test_gross_dem_is_a_hypergraph` | most faults light ≥ 3 detectors; Stim refuses to decompose |
 | `test_decoding_problem_matches_dem` | H/L shapes and priors match the parsed DEM |
+| `test_matching_graph_merges_parallel_edges` ×2 | two faults with the same flags become one edge: combined probability, observable of the likelier fault |
+| `test_matching_graph_counts_faults_it_cannot_use` | faults with 3 or more flags are dropped and counted, unless Stim split them |
 
-## `test_decoders.py` (7): do our decoders give the right answers?
+## `test_decoders.py` (14): do our decoders give the right answers?
 | test | proves |
 |---|---|
 | `test_lookup_fixes_every_single_error_steane` | 8-row table, every single X error fixed |
@@ -40,7 +43,10 @@ code's missing $X$ checks. The first three files (`test_codes.py`, `test_tanner.
 | `test_mwpm_exact_dp_and_ilp_agree` | subset DP and the MILP find matchings of equal weight |
 | `test_bposd_reproduces_syndrome_and_beats_or_matches_ldpc` | OSD output always reproduces the syndrome; failures within noise of `ldpc` or fewer |
 | `test_lookup_on_non_css_five_qubit_code` | full-Pauli lookup on the five-qubit code: 16 syndromes, all single errors fixed |
-| `test_sinter_adapters_run` | `sinter.collect` runs our MWPM |
+| `test_sinter_adapters_run` | `sinter.collect` runs our MWPM and our BP+OSD |
+| `test_sinter_adapters_give_the_decoders_own_answers` ×2 | packing shots into bytes for Sinter changes no answer (toric, 2 observables) |
+| `test_bposd_under_circuit_noise_matches_ldpc` ×3 | rotated d=3, Steane, toric: same BP guesses as `ldpc` when every fault has its own probability; failures within noise of `ldpc` or fewer |
+| `test_mwpm_greedy_fallback_is_valid_counted_and_not_exact` ×2 | without scipy, or if its solver fails: a valid but heavier matching, counted in `greedy_calls` |
 
 ## `test_views_export.py` (25): do the pictures and the explorer data hold up?
 | test | proves |

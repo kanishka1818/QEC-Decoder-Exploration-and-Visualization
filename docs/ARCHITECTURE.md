@@ -57,7 +57,7 @@ How the project is put together, why, what has been checked, and what is missing
 | our BP + OSD against `ldpc` | equal or better on the gross code, $p$ from 0.03 to 0.06 |
 | distance with Stim | rotated surface exact up to $d = 25$; bivariate bicycle 6, 10, 10, 12, as published |
 | explorer decoders against Python | identical on 1050 of 1050 random errors |
-| tests | 239 passed, 2 skipped |
+| tests | 259 passed, 2 skipped |
 
 ## Known limits
 

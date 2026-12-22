@@ -33,7 +33,7 @@ Updating an existing environment after `environment.yml` changes: `conda env upd
 python -m pytest -q tests/
 ```
 
-Expected: **239 passed, 2 skipped** in about a minute. The two skips are by design. Without Node.js or Playwright you get more skips, not failures.
+Expected: **259 passed, 2 skipped** in about a minute. The two skips are by design. Without Node.js or Playwright you get more skips, not failures.
 
 Optional extras for the full suite:
 
